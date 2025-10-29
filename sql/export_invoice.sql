@@ -1,0 +1,4 @@
+INSERT INTO `quan-ly-vlxd`.export_invoice (id, created_date, updated_date, distributor, export_date, export_quantity, export_material_id) VALUES (1, '2024-10-29', '2024-10-29', 'Nha Phan Phoi', '2024-10-30', 10, 5);
+INSERT INTO `quan-ly-vlxd`.export_invoice (id, created_date, updated_date, distributor, export_date, export_quantity, export_material_id) VALUES (2, '2024-10-29', '2024-10-29', 'Nha Phan Phoi', '2024-10-31', 102, 7);
+INSERT INTO `quan-ly-vlxd`.export_invoice (id, created_date, updated_date, distributor, export_date, export_quantity, export_material_id) VALUES (3, '2024-10-29', '2024-10-29', 'Nha Phan Phoi', '2024-11-28', 123, 6);
+INSERT INTO `quan-ly-vlxd`.export_invoice (id, created_date, updated_date, distributor, export_date, export_quantity, export_material_id) VALUES (4, '2024-10-29', '2024-10-29', 'Nha Phan Phoi', '2024-10-31', 100, 5);

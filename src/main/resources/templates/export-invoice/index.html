@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="layout">
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+<section layout:fragment="header">
+  <h1>
+    Export Invoice List
+    <small>Control panel</small>
+  </h1>
+  <ol class="breadcrumb">
+    <li><a th:href="@{/}"><i class="fa fa-dashboard"></i> Home</a></li>
+    <li class="active">Dashboard</li>
+  </ol>
+</section>
+<div layout:fragment="content">
+
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="box">
+        <div class="box-header">
+          <h3 class="box-title">Export Invoice List</h3>
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body">
+          <div class="box-footer center">
+            <a th:href="@{/export-invoice/add}">
+              <button type="button" class="btn btn-primary pull-right"><i class="fa fa-plus"></i> Add new</button>
+            </a>
+          </div>
+          <div th:if="${param.success}">
+            <div class="alert alert-success alert-dismissible">
+              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+              <h4><i class="icon fa fa-check"></i> Success!</h4>
+              Export Invoice saved successfully.
+            </div>
+          </div>
+          <div th:if="${param.deleted}">
+            <div class="alert alert-info alert-dismissible">
+              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+              <h4><i class="icon fa fa-check"></i> Deleted!</h4>
+              Export Invoice deleted successfully.
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-12">
+              <table id="example1" class="table table-bordered table-striped dataTable" role="grid"
+                     aria-describedby="example1_info">
+                <thead class="thead">
+                <tr>
+                  <th>ID</th>
+                  <th>Vật liệu</th>
+                  <th>Số lượng</th>
+                  <th>Giá xuất</th>
+                  <th>Ngày xuất</th>
+                  <th>Nhà phân phối</th>
+                  <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="exportInvoice : ${exportInvoices}">
+                  <td th:text="${exportInvoice.id}"></td>
+                  <td th:text="${exportInvoice.exportMaterial.name}"></td>
+                  <td th:text="${exportInvoice.exportQuantity}"></td>
+                  <td th:text="${#numbers.formatDecimal(exportInvoice.exportMaterial.price * exportInvoice.exportQuantity, 0, 'COMMA', 0, 'POINT')}"></td>
+                  <td th:text="${exportInvoice.exportDate}"></td>
+                  <td th:text="${exportInvoice.distributor}"></td>
+                  <td>
+<!--                    <a href="#" class="btn btn-primary btn-xs purple editView" title="Edit" th:href="@{'/export-invoice/edit/' + ${exportInvoice.id}}"><i class="fa fa-edit"></i> Edit</a>-->
+                    <a href="#" class="btn btn-danger btn-xs purple deleteView" title="Delete" th:href="@{'/export-invoice/delete/' + ${exportInvoice.id}}"><i class="fa fa-trash-o"></i> Delete</a>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<th:block layout:fragment="script">
+  <script>
+    $(function () {
+
+      $('#example1').DataTable({
+        'paging'      : true,
+        'lengthChange': false,
+        'searching'   : true,
+        'ordering'    : true,
+        'info'        : true,
+        'autoWidth'   : false
+      })
+
+      jQuery('#example1_wrapper input').addClass("form-control input-sm"); // modify table search input
+    })
+
+
+  </script>
+</th:block>
+</body>
+
+</html>
